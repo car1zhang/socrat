@@ -35,7 +35,7 @@ export function renderInline(text: string, counterArrows?: boolean): ReactNode {
 }
 
 type Block =
-  | { kind: "p"; text: string }
+  | { kind: "p"; lines: string[] }
   | { kind: "h"; level: number; text: string }
   | { kind: "ul"; items: string[] }
   | { kind: "code"; text: string };
@@ -87,7 +87,7 @@ function parseBlocks(text: string): Block[] {
       buf.push(lines[i] ?? "");
       i++;
     }
-    blocks.push({ kind: "p", text: buf.join(" ") });
+    blocks.push({ kind: "p", lines: buf });
   }
   return blocks;
 }
@@ -125,7 +125,17 @@ export function Markdown({
               </pre>
             );
           default:
-            return <p key={i}>{renderInline(b.text, counterArrows)}</p>;
+            // single newlines are hard breaks (chat-style), not soft wraps
+            return (
+              <p key={i}>
+                {b.lines.map((line, j) => (
+                  <Fragment key={j}>
+                    {j > 0 && <br />}
+                    {renderInline(line, counterArrows)}
+                  </Fragment>
+                ))}
+              </p>
+            );
         }
       })}
     </div>

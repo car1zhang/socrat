@@ -10,8 +10,9 @@ import type {
   PublicNode,
 } from "@socrat/shared";
 
-export const API_BASE =
-  process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5050";
+// Same-origin by default: /api/* is rewritten to the Fastify server in
+// next.config.ts, so the app works through a single tunnel/port.
+export const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "";
 
 /** ApiResult plus the HTTP status so callers can special-case (e.g. 409). */
 export type Fetched<T> =
