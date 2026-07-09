@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.next/
+*.tsbuildinfo
+
+# local file persistence
+apps/server/data/
+
+.env
+.env.local
+.DS_Store
+*.log
+
+# debug artifacts
+.playwright-mcp/
+scroll-fix-course.png
