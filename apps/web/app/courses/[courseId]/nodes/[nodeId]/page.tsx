@@ -436,7 +436,14 @@ export default function NodePage({
               </div>
             ) : (
               <Collapsible.Root
-                defaultOpen
+                // starts collapsed on phones (unless it just unlocked in this
+                // session) so the chat isn't pushed below a wall of script;
+                // mounts client-side only, after the detail fetch, so window
+                // is always available here
+                defaultOpen={
+                  unlockAnim !== null ||
+                  !window.matchMedia("(max-width: 700px)").matches
+                }
                 className={
                   unlockAnim === "solve"
                     ? "reveal unfold-solve"
@@ -653,12 +660,22 @@ function Chat({
           className="btn inline"
           onClick={onSend}
           disabled={sending || input.trim() === ""}
+          aria-label="Send"
+          title="Send"
         >
-          Send
+          <span className="btn-label">Send</span>
+          <span className="btn-icon" aria-hidden="true">➤</span>
         </button>
         {!terminal && (
-          <button className="mini" onClick={onSkip} disabled={sending}>
-            Skip
+          <button
+            className="mini"
+            onClick={onSkip}
+            disabled={sending}
+            aria-label="Skip"
+            title="Skip"
+          >
+            <span className="btn-label">Skip</span>
+            <span className="btn-icon" aria-hidden="true">»</span>
           </button>
         )}
         {!terminal && (
@@ -666,8 +683,11 @@ function Chat({
             className="mini hot"
             onClick={onDecompose}
             disabled={detail.decompositionPending || sending}
+            aria-label="Decompose"
+            title="Decompose"
           >
-            Decompose
+            <span className="btn-label">Decompose</span>
+            <span className="btn-icon" aria-hidden="true">⑂</span>
           </button>
         )}
       </div>

@@ -227,6 +227,9 @@ input::placeholder, textarea::placeholder { color: var(--text-2); opacity: 0.75;
 .switcher button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .switcher .sw-div { width: 1px; height: 16px; background: var(--hairline-2); margin: 0 4px; }
 .switcher .mode-btn { font-family: var(--font-data); font-size: 12px; padding: 6px 10px; }
+.switcher .sw-group { display: contents; }
+/* mobile-only expander — hidden on desktop where the strip is always full */
+.switcher .sw-toggle { display: none; font-family: var(--font-data); font-size: 13px; padding: 6px 10px; }
 :root[data-skin="cyber"] .switcher { text-transform: uppercase; letter-spacing: 0.1em; font-size: 9.5px; }
 :root[data-skin="notebook"] .switcher { font-size: 15px; }
 
@@ -691,6 +694,9 @@ svg text.name { font-family: var(--font-prose); font-weight: 600; }
 
 /* flex-end keeps the buttons pinned to the bottom as the composer grows */
 .chat-controls { display: flex; gap: 8px; align-items: flex-end; flex-wrap: wrap; }
+/* buttons carry both a text label and an icon glyph; mobile swaps them
+   (see the MOBILE section at the end of this file) */
+.chat-controls .btn-icon { display: none; }
 .chat-input {
   flex: 1; min-width: 180px; border: 1px solid var(--hairline-2); border-radius: var(--r-md);
   padding: 10px 14px; font-size: 13px; color: var(--text); background: var(--ground); font-family: var(--font-prose);
@@ -1064,3 +1070,41 @@ svg text.name { font-family: var(--font-prose); font-weight: 600; }
 .tip { transform-origin: var(--radix-tooltip-content-transform-origin); animation: pop-in var(--dur-fast) var(--ease); }
 @keyframes pop-in { from { opacity: 0; transform: translateY(-3px) scale(0.97); } }
 @keyframes pop-out { to { opacity: 0; transform: scale(0.98); } }
+
+/* ============ MOBILE (≤700px) ============
+   Phone-width overrides, kept last so they win the cascade. The 900px
+   breakpoints above handle the tablet/stacked layout; this tier tightens
+   spacing and reflows the rows that get cramped on a phone. */
+@media (max-width: 700px) {
+  /* tighter global spacing */
+  .scroll-root { padding: 56px 10px 48px; }
+  .sheet { gap: 18px; }
+  .chrome { padding: 8px 12px; }
+  .pane { padding: 18px 14px 24px; gap: 16px; }
+  .node-layout { gap: 20px; }
+  /* long node paths ellipsize instead of pushing the LED off-frame */
+  .chrome > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  /* theme picker collapses to a single toggle */
+  .switcher { top: 10px; right: 10px; }
+  .switcher .sw-toggle { display: inline-flex; }
+  .switcher:not(.open) > :not(.sw-toggle) { display: none; }
+
+  /* app nav breaks into rows: back + wordmark, then the meta line */
+  .app-nav { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .app-nav .nav-left { flex-wrap: wrap; }
+  .app-nav .right { text-align: left; }
+
+  /* course rows stack: topic line, then the indicators beneath it */
+  .course-row { flex-direction: column; align-items: stretch; gap: 8px; }
+  .course-row .meta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .course-row .m-bar { display: flex; justify-content: flex-start; }
+  .course-row .meta > span:empty { display: none; }
+  .course-row .m-act .mini.tiny { width: auto; }
+
+  /* send / skip / decompose act as icon buttons */
+  .chat-controls .btn-label { display: none; }
+  .chat-controls .btn-icon { display: inline; }
+  .chat-controls .btn.inline { padding: 10px 14px; }
+  .chat-controls .mini { padding: 9px 12px; }
+}

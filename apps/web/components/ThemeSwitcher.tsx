@@ -1,6 +1,7 @@
 "use client";
 
 import * as ToggleGroup from "@radix-ui/react-toggle-group";
+import { useState } from "react";
 import { useTheme, type Skin } from "./ThemeProvider";
 
 const SKINS: { value: Skin; label: string }[] = [
@@ -11,9 +12,20 @@ const SKINS: { value: Skin; label: string }[] = [
 
 export function ThemeSwitcher() {
   const { skin, theme, setSkin, setTheme, mounted } = useTheme();
+  // mobile only: the picker renders as a single toggle until expanded
+  // (desktop always shows the full strip — see .sw-toggle in globals.css)
+  const [open, setOpen] = useState(false);
   if (!mounted) return null;
   return (
-    <div className="switcher">
+    <div className={open ? "switcher open" : "switcher"}>
+      <button
+        className="sw-toggle"
+        aria-label="Theme options"
+        aria-expanded={open}
+        onClick={() => setOpen((v) => !v)}
+      >
+        ◐
+      </button>
       <ToggleGroup.Root
         type="single"
         value={skin}
@@ -21,7 +33,7 @@ export function ThemeSwitcher() {
         onValueChange={(v) => {
           if (v === "cyber" || v === "minimal" || v === "notebook") setSkin(v);
         }}
-        style={{ display: "contents" }}
+        className="sw-group"
       >
         {SKINS.map((s) => (
           <ToggleGroup.Item key={s.value} value={s.value}>
