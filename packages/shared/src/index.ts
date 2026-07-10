@@ -110,6 +110,9 @@ export const DiagramSchema = z.object({
   kind: z.enum(["problem", "solution"]),
   svg: z.string(),
   caption: z.string().nullable(),
+  /** The Architect's render brief (absent on Judge/legacy diagrams). Kept for
+   * debugging and future re-renders. */
+  brief: z.string().nullable().optional(),
 });
 export type Diagram = z.infer<typeof DiagramSchema>;
 
@@ -297,6 +300,8 @@ export const ActivityKindSchema = z.enum([
   "tool_call",
   "node_created",
   "nudge",
+  "diagram_rendered",
+  "diagram_failed",
 ]);
 export type ActivityKind = z.infer<typeof ActivityKindSchema>;
 
