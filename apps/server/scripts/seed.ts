@@ -113,6 +113,13 @@ const JITTER_CHAT_SVG = `<svg viewBox="0 0 220 60" xmlns="http://www.w3.org/2000
 
 const CONSOL_SVG = `<svg viewBox="0 0 260 80" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="8" y="28" width="54" height="26" rx="3"/><rect x="104" y="28" width="60" height="26" rx="3"/><rect x="202" y="28" width="50" height="26" rx="3"/><line x1="62" y1="41" x2="104" y2="41"/><line x1="164" y1="41" x2="202" y2="41"/><text x="35" y="45" text-anchor="middle" font-size="9" fill="currentColor" stroke="none">network</text><text x="134" y="45" text-anchor="middle" font-size="9" fill="currentColor" stroke="none">jitter buffer</text><text x="227" y="45" text-anchor="middle" font-size="9" fill="currentColor" stroke="none">speaker</text><text x="130" y="14" text-anchor="middle" font-size="10" fill="currentColor" stroke="none">reorder · wait · conceal · play on time</text></svg>`;
 
+// Animated pair for seed-jitter: SMIL packets arriving on an irregular
+// cadence (problem) and a CSS-driven reservoir that drains on a regular
+// cadence (solution). Both loop indefinitely on a 4s cycle.
+const JITTER_PROBLEM_ANIM_SVG = `<svg viewBox="0 0 240 80" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="10" y1="60" x2="230" y2="60"/><text x="120" y="14" text-anchor="middle" font-size="10" fill="currentColor" stroke="none">packets arrive irregularly</text><text x="120" y="76" text-anchor="middle" font-size="10" fill="currentColor" stroke="none">the speaker needs samples on a fixed cadence</text><circle cx="10" cy="60" r="5" fill="currentColor" stroke="none"><animate attributeName="cx" values="10;230" dur="4s" begin="0s" repeatCount="indefinite"/></circle><circle cx="10" cy="60" r="5" fill="currentColor" stroke="none"><animate attributeName="cx" values="10;230" dur="4s" begin="0.4s" repeatCount="indefinite"/></circle><circle cx="10" cy="60" r="5" fill="currentColor" stroke="none"><animate attributeName="cx" values="10;230" dur="4s" begin="1.6s" repeatCount="indefinite"/></circle><circle cx="10" cy="60" r="5" fill="currentColor" stroke="none"><animate attributeName="cx" values="10;230" dur="4s" begin="2s" repeatCount="indefinite"/></circle><circle cx="10" cy="60" r="5" fill="currentColor" stroke="none"><animate attributeName="cx" values="10;230" dur="4s" begin="3.5s" repeatCount="indefinite"/></circle></svg>`;
+
+const JITTER_SOLUTION_ANIM_SVG = `<svg viewBox="0 0 240 80" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.5"><style>@keyframes drain { 0% { transform: translateX(0px); opacity: 1; } 85% { opacity: 1; } 100% { transform: translateX(150px); opacity: 0; } } @keyframes tick { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } } .pkt { animation: drain 3s linear infinite; } .pkt.p2 { animation-delay: 1s; } .pkt.p3 { animation-delay: 2s; } .out { animation: tick 1s ease-in-out infinite; } .out.o2 { animation-delay: 0.33s; } .out.o3 { animation-delay: 0.66s; }</style><rect x="80" y="22" width="80" height="36" rx="3"/><line x1="10" y1="40" x2="80" y2="40"/><circle class="pkt" cx="80" cy="40" r="4" fill="currentColor" stroke="none"/><circle class="pkt p2" cx="80" cy="40" r="4" fill="currentColor" stroke="none"/><circle class="pkt p3" cx="80" cy="40" r="4" fill="currentColor" stroke="none"/><line class="out" x1="180" y1="30" x2="180" y2="50"/><line class="out o2" x1="200" y1="30" x2="200" y2="50"/><line class="out o3" x1="220" y1="30" x2="220" y2="50"/><text x="120" y="14" text-anchor="middle" font-size="10" fill="currentColor" stroke="none">reservoir of depth B between network and speaker</text><text x="120" y="74" text-anchor="middle" font-size="10" fill="currentColor" stroke="none">irregular in · regular out</text></svg>`;
+
 // ---------------------------------------------------------------------------
 // Nodes
 // ---------------------------------------------------------------------------
@@ -236,6 +243,22 @@ const NODES: SeedNode[] = [
         kind: "solution",
         svg: JITTER_SOLUTION_SVG,
         caption: "The reservoir: pay B of latency, absorb up to B of jitter.",
+      },
+      {
+        id: "seed-jitter-d3",
+        kind: "problem",
+        svg: JITTER_PROBLEM_ANIM_SVG,
+        caption: "Animated: five packets, launched evenly, arriving on their own schedule.",
+        brief:
+          "SMIL animation. Five packets travel left-to-right along the network line at a shared 4s duration but staggered begin offsets (0, 0.4, 1.6, 2, 3.5s), so on-screen spacing between them visibly bunches and stretches — that unevenness is the jitter the node is about. Loop indefinitely.",
+      },
+      {
+        id: "seed-jitter-d4",
+        kind: "solution",
+        svg: JITTER_SOLUTION_ANIM_SVG,
+        caption: "Animated: the reservoir absorbs the irregular input; output ticks stay regular.",
+        brief:
+          "CSS @keyframes animation. Packets drain across the reservoir rect on staggered delays (irregular input), while three tick marks downstream pulse on a perfectly even 1s cycle (regular output) — the contrast between the two rhythms is the point. Loop indefinitely.",
       },
     ],
     insertedBy: null,

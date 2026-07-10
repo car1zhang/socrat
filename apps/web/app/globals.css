@@ -557,6 +557,19 @@ svg text.name { font-family: var(--font-prose); font-weight: 600; }
 :root[data-skin="cyber"] .diagram-ph .cap::before { content: "fig :: "; }
 .svg-holder svg { display: block; width: 100%; height: auto; }
 
+.diagram-controls {
+  display: flex; gap: 6px; align-items: center; justify-content: flex-end;
+  margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--hairline-2);
+}
+.diagram-controls button {
+  font-family: var(--font-data); font-size: 10.5px; color: var(--text-2);
+  background: var(--surface); border: 1px solid var(--hairline-2); border-radius: var(--r-sm);
+  padding: 3px 8px; cursor: pointer; line-height: 1.4;
+}
+.diagram-controls button:hover { color: var(--text); border-color: var(--accent); }
+.diagram-controls button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+:root[data-skin="cyber"] .diagram-controls button { border-radius: 0; }
+
 .locked {
   position: relative;
   border: 1.5px dashed var(--hairline-2); border-radius: var(--r-md); padding: 14px 16px;

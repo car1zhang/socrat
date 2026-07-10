@@ -10,7 +10,6 @@ import type {
 } from "@anthropic-ai/sdk/resources/beta/messages/messages";
 import {
   DEFAULT_ARCHITECT_CONFIG,
-  DiagramSchema,
   EMPTY_USAGE,
   NO_EFFORT_MODELS,
   NodeKindSchema,
@@ -45,11 +44,16 @@ import type {
 } from "./types.js";
 import {
   runAgentLoop,
-  svgError,
   transcriptSafe,
   webSearchToolFor,
   type ToolHandler,
 } from "./loop.js";
+import {
+  combinedUsageTracker,
+  createRenderPool,
+  RequestDiagramArgs,
+  type RenderPool,
+} from "./diagramRenderer.js";
 import {
   ARCHITECT_DECOMPOSE_SYSTEM,
   ARCHITECT_GENERATE_SYSTEM,
@@ -112,12 +116,6 @@ const CreateNodeArgs = z.object({
 });
 const CreateConceptArgs = CreateNodeArgs.omit({ kind: true });
 const AddEdgeArgs = z.object({ fromId: z.string(), toId: z.string() });
-const AddDiagramArgs = z.object({
-  nodeId: z.string(),
-  kind: DiagramSchema.shape.kind,
-  svg: z.string(),
-  caption: z.string().optional(),
-});
 const UpdateNodeArgs = z.object({
   nodeId: z.string(),
   name: z.string().optional(),
@@ -144,23 +142,35 @@ const EDGE_TOOL: BetaTool = {
   },
 };
 
-const DIAGRAM_TOOL: BetaTool = {
-  name: "add_diagram",
+const REQUEST_DIAGRAM_TOOL: BetaTool = {
+  name: "request_diagram",
   description:
-    "Attach an inline SVG diagram to a node. kind 'problem' diagrams are always visible (must never depict the solution); kind 'solution' diagrams are hidden until the node is derived or skipped.",
+    "Queue a diagram brief for concurrent rendering by a dedicated renderer agent; returns \"queued\" immediately so you can keep building. kind 'problem' diagrams are always visible (the brief must never depict or leak the solution); kind 'solution' diagrams are hidden until the node is derived or skipped. Render failures are reported when you call your terminal tool.",
   input_schema: {
     type: "object",
     properties: {
       nodeId: { type: "string" },
       kind: { type: "string", enum: ["problem", "solution"] },
-      svg: {
+      title: {
+        type: "string",
+        description: "Short diagram name (shown in the progress feed).",
+      },
+      brief: {
         type: "string",
         description:
-          "Inline SVG. Must start with <svg and include a viewBox; use currentColor; no scripts, event handlers, or external references.",
+          "Precise design (markdown): entities/boxes, flows/arrows with labels, ordering/timing, the concrete values to show, and what must NOT appear.",
       },
-      caption: { type: "string", description: "Optional figure caption." },
+      animation: {
+        type: "string",
+        description:
+          "What moves and what one loop cycle shows. Omit for a static diagram.",
+      },
+      caption: {
+        type: "string",
+        description: "Optional figure caption shown to the learner.",
+      },
     },
-    required: ["nodeId", "kind", "svg"],
+    required: ["nodeId", "kind", "title", "brief"],
   },
 };
 
@@ -231,29 +241,42 @@ function addEdgeHandler(
   };
 }
 
-function addDiagramHandler(
+function requestDiagramHandler(
   courseId: string,
+  pool: RenderPool,
   allowedIds: Set<string> | null,
 ): ToolHandler {
   return async (raw) => {
-    const args = AddDiagramArgs.parse(raw);
+    const args = RequestDiagramArgs.parse(raw);
     if (allowedIds && !allowedIds.has(args.nodeId)) {
       return {
-        content: `add_diagram is limited to nodes created in this run; ${args.nodeId} is not one of them`,
+        content: `request_diagram is limited to nodes created in this run; ${args.nodeId} is not one of them`,
         isError: true,
       };
     }
-    const err = svgError(args.svg);
-    if (err) return { content: err, isError: true };
-    await updateNode(courseId, args.nodeId, (n) => ({
-      ...n,
-      diagrams: [
-        ...n.diagrams,
-        { id: newId(), kind: args.kind, svg: args.svg, caption: args.caption ?? null },
-      ],
-    }));
-    return { content: "ok" };
+    // Unknown ids fail here (model-fixable) instead of asynchronously at drain.
+    if ((await readNode(courseId, args.nodeId)) === null) {
+      return { content: `unknown nodeId: ${args.nodeId}`, isError: true };
+    }
+    pool.enqueue(args);
+    return { content: "queued" };
   };
+}
+
+/** Drain the pool and format the once-only failure report. Returns null when
+ * the caller may proceed (no unreported failures). */
+async function drainForTerminal(
+  pool: RenderPool,
+  terminalName: string,
+  alreadyReported: { value: boolean },
+): Promise<string | null> {
+  const report = await pool.drain();
+  if (report.failures.length === 0 || alreadyReported.value) return null;
+  alreadyReported.value = true;
+  const lines = report.failures
+    .map((f) => `- [node ${f.nodeId}] ${f.title}: ${f.reason}`)
+    .join("\n");
+  return `these diagram briefs failed to render:\n${lines}\nRe-request them with request_diagram, or call ${terminalName} again to accept the gaps.`;
 }
 
 function updateNodeHandler(
@@ -440,6 +463,15 @@ export const generateCourse: GenerateCourseFn = async (
   let rejection: string | null = null;
   let overview: string | null = null;
 
+  const tracker = combinedUsageTracker(hooks.usage);
+  const pool = createRenderPool({
+    courseId,
+    signal: hooks.signal,
+    onActivity: hooks.activity,
+    onUsage: tracker.onRendererUsage,
+  });
+  const diagramFailuresReported = { value: false };
+
   const handlers: Record<string, ToolHandler> = {
     reject_request: (raw) => {
       const args = RejectArgs.parse(raw);
@@ -455,10 +487,19 @@ export const generateCourse: GenerateCourseFn = async (
       return { content: JSON.stringify({ nodeId: node.id }) };
     },
     add_edge: addEdgeHandler(courseId, null),
-    add_diagram: addDiagramHandler(courseId, null),
+    request_diagram: requestDiagramHandler(courseId, pool, null),
     update_node: updateNodeHandler(courseId, null),
     finalize_course: async (raw) => {
       const args = FinalizeArgs.parse(raw);
+      // Barrier: all queued renders settle before the graph is validated.
+      const failureReport = await drainForTerminal(
+        pool,
+        "finalize_course",
+        diagramFailuresReported,
+      );
+      if (failureReport !== null) {
+        return { content: failureReport, isError: true };
+      }
       const [nodes, fresh] = await Promise.all([
         listNodes(courseId),
         readCourse(courseId),
@@ -533,7 +574,7 @@ export const generateCourse: GenerateCourseFn = async (
       },
     },
     EDGE_TOOL,
-    DIAGRAM_TOOL,
+    REQUEST_DIAGRAM_TOOL,
     UPDATE_NODE_TOOL,
     {
       name: "finalize_course",
@@ -567,7 +608,7 @@ export const generateCourse: GenerateCourseFn = async (
     fallbackModels: params.fallbackModels,
     signal: hooks.signal,
     onActivity: hooks.activity,
-    onUsage: hooks.usage,
+    onUsage: tracker.onLoopUsage,
     // create_node reports "node_created" from its handler — don't double up.
     quietToolCalls: new Set(["create_node"]),
     onEndTurnWithoutTool: () => {
@@ -577,6 +618,12 @@ export const generateCourse: GenerateCourseFn = async (
     },
   });
 
+  // Stragglers must settle before the run is reported done/failed/cancelled —
+  // a render landing after e.g. a retry wiped the course would write to a
+  // deleted node. Aborted jobs exit fast (they share hooks.signal).
+  await pool.drain();
+  const usage = tracker.total(result.usage);
+
   await writeTranscript(courseId, "generate-course", {
     system: ARCHITECT_GENERATE_SYSTEM,
     architectConfig: course.architectConfig ?? DEFAULT_ARCHITECT_CONFIG,
@@ -584,20 +631,20 @@ export const generateCourse: GenerateCourseFn = async (
     outcome: result.outcome,
     terminalTool: result.terminalTool,
     error: result.error,
-    usage: result.usage,
+    usage,
     citations: result.citations,
   });
 
   // outcome "rejected" is reserved for an actual reject_request call — every
   // other non-finalized ending is a retryable failure, not a decline.
   if (rejection !== null) {
-    return { outcome: "rejected", reason: rejection, usage: result.usage };
+    return { outcome: "rejected", reason: rejection, usage };
   }
   if (overview !== null) {
-    return { outcome: "finalized", overview, usage: result.usage };
+    return { outcome: "finalized", overview, usage };
   }
   if (result.outcome === "aborted") {
-    return { outcome: "cancelled", usage: result.usage };
+    return { outcome: "cancelled", usage };
   }
   const error =
     result.outcome === "error"
@@ -607,7 +654,7 @@ export const generateCourse: GenerateCourseFn = async (
         : result.outcome === "max_iterations"
           ? `architect exceeded ${GENERATE_MAX_ITERATIONS} iterations without finalizing`
           : 'architect ended its run (stop_reason "end_turn") without calling finalize_course or reject_request';
-  return { outcome: "error", error, usage: result.usage };
+  return { outcome: "error", error, usage };
 };
 
 // ---------------------------------------------------------------------------
@@ -652,6 +699,15 @@ export const decomposeNode: DecomposeNodeFn = async (
   const createdIdSet = new Set<string>();
   let done = false;
 
+  const tracker = combinedUsageTracker(hooks.usage);
+  const pool = createRenderPool({
+    courseId,
+    signal: hooks.signal,
+    onActivity: hooks.activity,
+    onUsage: tracker.onRendererUsage,
+  });
+  const diagramFailuresReported = { value: false };
+
   const handlers: Record<string, ToolHandler> = {
     create_node: async (raw) => {
       if (createdIds.length >= MAX_DECOMPOSE_NODES) {
@@ -672,7 +728,7 @@ export const decomposeNode: DecomposeNodeFn = async (
       createdIds: createdIdSet,
       targetId: nodeId,
     }),
-    add_diagram: addDiagramHandler(courseId, createdIdSet),
+    request_diagram: requestDiagramHandler(courseId, pool, createdIdSet),
     update_node: updateNodeHandler(courseId, createdIdSet),
     decompose_done: async () => {
       if (createdIds.length === 0) {
@@ -680,6 +736,15 @@ export const decomposeNode: DecomposeNodeFn = async (
           content: "you must create at least one prerequisite node first",
           isError: true,
         };
+      }
+      // Barrier: all queued renders settle before the subgraph is validated.
+      const failureReport = await drainForTerminal(
+        pool,
+        "decompose_done",
+        diagramFailuresReported,
+      );
+      if (failureReport !== null) {
+        return { content: failureReport, isError: true };
       }
       const fresh = await readCourse(courseId);
       const edges = fresh?.edges ?? [];
@@ -724,9 +789,9 @@ export const decomposeNode: DecomposeNodeFn = async (
         'Add a prerequisite edge ("derive fromId before toId"). fromId must be a node you created; toId must be a node you created or the decomposed node.',
     },
     {
-      ...DIAGRAM_TOOL,
+      ...REQUEST_DIAGRAM_TOOL,
       description:
-        "Attach an inline SVG diagram to a node created in this run (other nodes are off-limits). kind 'problem' diagrams must never depict a solution.",
+        "Queue a diagram brief for concurrent rendering, for a node created in this run (other nodes are off-limits). kind 'problem' briefs must never depict or leak a solution. Render failures are reported at decompose_done.",
     },
     {
       ...UPDATE_NODE_TOOL,
@@ -756,7 +821,7 @@ export const decomposeNode: DecomposeNodeFn = async (
     fallbackModels: params.fallbackModels,
     signal: hooks.signal,
     onActivity: hooks.activity,
-    onUsage: hooks.usage,
+    onUsage: tracker.onLoopUsage,
     // create_node reports "node_created" from its handler — don't double up.
     quietToolCalls: new Set(["create_node"]),
     onEndTurnWithoutTool: () => {
@@ -766,6 +831,11 @@ export const decomposeNode: DecomposeNodeFn = async (
     },
   });
 
+  // Settle stragglers BEFORE any rollback below — a render landing after
+  // deleteNodes would fail against the deleted node (or worse, resurrect it).
+  await pool.drain();
+  const usage = tracker.total(result.usage);
+
   await writeTranscript(courseId, `decompose-${nodeId}`, {
     system: ARCHITECT_DECOMPOSE_SYSTEM,
     architectConfig: course?.architectConfig ?? DEFAULT_ARCHITECT_CONFIG,
@@ -773,12 +843,12 @@ export const decomposeNode: DecomposeNodeFn = async (
     outcome: result.outcome,
     terminalTool: result.terminalTool,
     error: result.error,
-    usage: result.usage,
+    usage,
     citations: result.citations,
   });
 
   if (done) {
-    return { outcome: "done", insertedNodeIds: createdIds, usage: result.usage };
+    return { outcome: "done", insertedNodeIds: createdIds, usage };
   }
   // Cancelled or failed before decompose_done: the prerequisite nodes/edges
   // written so far were never linked into the live graph (decompositionState
@@ -787,7 +857,7 @@ export const decomposeNode: DecomposeNodeFn = async (
     await deleteNodes(courseId, createdIds);
   }
   if (result.outcome === "aborted") {
-    return { outcome: "cancelled", usage: result.usage };
+    return { outcome: "cancelled", usage };
   }
   const error =
     result.outcome === "error"
@@ -797,5 +867,5 @@ export const decomposeNode: DecomposeNodeFn = async (
         : result.outcome === "max_iterations"
           ? `architect exceeded ${DECOMPOSE_MAX_ITERATIONS} iterations without calling decompose_done`
           : "architect ended its run without calling decompose_done";
-  return { outcome: "error", error, usage: result.usage };
+  return { outcome: "error", error, usage };
 };
