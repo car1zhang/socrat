@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "data": [
+    {
+      "id": "seed0001",
+      "topic": "How RTP delivers real-time audio",
+      "status": "ready",
+      "rejectionReason": null,
+      "nodeCount": 9,
+      "solvedCount": 4,
+      "revealedCount": 1,
+      "costUsd": 3.07976,
+      "createdAt": "2026-07-23T19:24:51.835Z"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- Full-bleed iOS 17/18 fallback icon: white question mark on gold.
+       iOS applies its own corner mask. -->
+  <rect width="1024" height="1024" fill="#D4AF37"/>
+  <text x="512" y="798" text-anchor="middle"
+        font-family="Arial Rounded MT Bold, Helvetica Neue, sans-serif"
+        font-weight="bold" font-size="800" fill="#FFFFFF">?</text>
+</svg>

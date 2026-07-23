@@ -1,0 +1,75 @@
+{
+  "type": "done",
+  "data": {
+    "turns": [
+      {
+        "id": "3f93d913",
+        "parentId": null,
+        "role": "user",
+        "content": "Why not just play each packet the moment it arrives? The delays mostly average out.",
+        "verdict": null,
+        "diagrams": [],
+        "citations": [],
+        "usage": null,
+        "model": null,
+        "createdAt": "2026-07-23T21:24:51.841Z"
+      },
+      {
+        "id": "66d72ec0",
+        "parentId": "3f93d913",
+        "role": "judge",
+        "content": "Averages are exactly the wrong lens here — the speaker doesn't consume the *average* packet, it consumes every packet at a fixed instant. Look at the delay trace below: when the 60 ms spike hits after a run of 20 ms packets, what does play-on-arrival produce at the speaker during those extra 40 ms?",
+        "verdict": "not_quite",
+        "diagrams": [
+          "<svg viewBox=\"0 0 220 60\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><polyline points=\"10,45 50,45 70,15 90,45 130,45 150,25 170,45 210,45\"/><line x1=\"10\" y1=\"52\" x2=\"210\" y2=\"52\" stroke-dasharray=\"3 3\"/><text x=\"110\" y=\"10\" text-anchor=\"middle\" font-size=\"10\" fill=\"currentColor\" stroke=\"none\">per-packet network delay over time</text></svg>"
+        ],
+        "citations": [
+          {
+            "title": "RFC 3550 — RTP: A Transport Protocol for Real-Time Applications",
+            "url": "https://datatracker.ietf.org/doc/html/rfc3550",
+            "citedText": "The interarrival jitter is defined to be the mean deviation (smoothed absolute value) of the difference D in packet spacing at the receiver compared to the sender."
+          }
+        ],
+        "usage": {
+          "inputTokens": 1800,
+          "outputTokens": 420,
+          "cacheCreationInputTokens": 0,
+          "cacheReadInputTokens": 1000,
+          "costUsd": 0.012
+        },
+        "model": "claude-sonnet-5",
+        "createdAt": "2026-07-23T21:24:51.841Z"
+      }
+    ],
+    "node": {
+      "id": "seed-jitter",
+      "kind": "concept",
+      "name": "The Jitter Buffer",
+      "problem": "Network delay is not constant: one packet takes 20 ms, the next 60 ms, the next 25 ms. The speaker, meanwhile, demands samples on a perfectly regular cadence. Derive the mechanism that reconciles an irregular arrival process with a regular consumption process — and name the price it pays.",
+      "status": "in_progress",
+      "recommendedOrder": 7,
+      "judgeConfig": null,
+      "insertedBy": null,
+      "decompositionState": null,
+      "createdAt": "2026-07-23T19:34:51.836Z",
+      "solution": null,
+      "diagrams": [
+        {
+          "id": "seed-jitter-d1",
+          "kind": "problem",
+          "svg": "<svg viewBox=\"0 0 240 80\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><line x1=\"10\" y1=\"25\" x2=\"230\" y2=\"25\"/><line x1=\"10\" y1=\"60\" x2=\"230\" y2=\"60\"/><g stroke-width=\"2\"><line x1=\"30\" y1=\"18\" x2=\"30\" y2=\"32\"/><line x1=\"52\" y1=\"18\" x2=\"52\" y2=\"32\"/><line x1=\"94\" y1=\"18\" x2=\"94\" y2=\"32\"/><line x1=\"102\" y1=\"18\" x2=\"102\" y2=\"32\"/><line x1=\"170\" y1=\"18\" x2=\"170\" y2=\"32\"/><line x1=\"30\" y1=\"53\" x2=\"30\" y2=\"67\"/><line x1=\"70\" y1=\"53\" x2=\"70\" y2=\"67\"/><line x1=\"110\" y1=\"53\" x2=\"110\" y2=\"67\"/><line x1=\"150\" y1=\"53\" x2=\"150\" y2=\"67\"/><line x1=\"190\" y1=\"53\" x2=\"190\" y2=\"67\"/></g><text x=\"120\" y=\"12\" text-anchor=\"middle\" font-size=\"10\" fill=\"currentColor\" stroke=\"none\">packets arrive irregularly</text><text x=\"120\" y=\"78\" text-anchor=\"middle\" font-size=\"10\" fill=\"currentColor\" stroke=\"none\">the speaker needs samples on a fixed cadence</text></svg>",
+          "caption": "Irregular arrivals above; the cadence the speaker demands below."
+        },
+        {
+          "id": "seed-jitter-d3",
+          "kind": "problem",
+          "svg": "<svg viewBox=\"0 0 240 80\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><line x1=\"10\" y1=\"60\" x2=\"230\" y2=\"60\"/><text x=\"120\" y=\"14\" text-anchor=\"middle\" font-size=\"10\" fill=\"currentColor\" stroke=\"none\">packets arrive irregularly</text><text x=\"120\" y=\"76\" text-anchor=\"middle\" font-size=\"10\" fill=\"currentColor\" stroke=\"none\">the speaker needs samples on a fixed cadence</text><circle cx=\"10\" cy=\"60\" r=\"5\" fill=\"currentColor\" stroke=\"none\"><animate attributeName=\"cx\" values=\"10;230\" dur=\"4s\" begin=\"0s\" repeatCount=\"indefinite\"/></circle><circle cx=\"10\" cy=\"60\" r=\"5\" fill=\"currentColor\" stroke=\"none\"><animate attributeName=\"cx\" values=\"10;230\" dur=\"4s\" begin=\"0.4s\" repeatCount=\"indefinite\"/></circle><circle cx=\"10\" cy=\"60\" r=\"5\" fill=\"currentColor\" stroke=\"none\"><animate attributeName=\"cx\" values=\"10;230\" dur=\"4s\" begin=\"1.6s\" repeatCount=\"indefinite\"/></circle><circle cx=\"10\" cy=\"60\" r=\"5\" fill=\"currentColor\" stroke=\"none\"><animate attributeName=\"cx\" values=\"10;230\" dur=\"4s\" begin=\"2s\" repeatCount=\"indefinite\"/></circle><circle cx=\"10\" cy=\"60\" r=\"5\" fill=\"currentColor\" stroke=\"none\"><animate attributeName=\"cx\" values=\"10;230\" dur=\"4s\" begin=\"3.5s\" repeatCount=\"indefinite\"/></circle></svg>",
+          "caption": "Animated: five packets, launched evenly, arriving on their own schedule.",
+          "brief": "SMIL animation. Five packets travel left-to-right along the network line at a shared 4s duration but staggered begin offsets (0, 0.4, 1.6, 2, 3.5s), so on-screen spacing between them visibly bunches and stretches — that unevenness is the jitter the node is about. Loop indefinitely."
+        }
+      ],
+      "hasLockedSolutionDiagrams": true
+    },
+    "activeId": "66d72ec0"
+  }
+}

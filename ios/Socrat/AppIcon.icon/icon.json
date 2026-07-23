@@ -1,0 +1,19 @@
+{
+  "fill" : "automatic",
+  "groups" : [
+    {
+      "name" : "socrat",
+      "layers" : [
+        {
+          "image-name" : "socrat-glyph.png",
+          "name" : "socrat-glyph",
+          "glass" : true
+        }
+      ],
+      "specular" : true
+    }
+  ],
+  "supported-platforms" : {
+    "squares" : "shared"
+  }
+}

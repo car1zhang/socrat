@@ -1,0 +1,145 @@
+[
+  { "name": "empty", "nodes": [], "edges": [] },
+  {
+    "name": "single-concept",
+    "nodes": [{ "id": "a", "kind": "concept", "recommendedOrder": 1 }],
+    "edges": []
+  },
+  {
+    "name": "single-consolidation",
+    "nodes": [{ "id": "a", "kind": "consolidation", "recommendedOrder": null }],
+    "edges": []
+  },
+  {
+    "name": "chain-3",
+    "nodes": [
+      { "id": "a", "kind": "concept", "recommendedOrder": 1 },
+      { "id": "b", "kind": "concept", "recommendedOrder": 2 },
+      { "id": "c", "kind": "consolidation", "recommendedOrder": 3 }
+    ],
+    "edges": [
+      { "fromId": "a", "toId": "b" },
+      { "fromId": "b", "toId": "c" }
+    ]
+  },
+  {
+    "name": "diamond",
+    "nodes": [
+      { "id": "a", "kind": "concept", "recommendedOrder": 1 },
+      { "id": "b", "kind": "concept", "recommendedOrder": 2 },
+      { "id": "c", "kind": "concept", "recommendedOrder": 3 },
+      { "id": "d", "kind": "consolidation", "recommendedOrder": 4 }
+    ],
+    "edges": [
+      { "fromId": "a", "toId": "b" },
+      { "fromId": "a", "toId": "c" },
+      { "fromId": "b", "toId": "d" },
+      { "fromId": "c", "toId": "d" }
+    ]
+  },
+  {
+    "name": "wide-fan-in",
+    "nodes": [
+      { "id": "r1", "kind": "concept", "recommendedOrder": 5 },
+      { "id": "r2", "kind": "concept", "recommendedOrder": 4 },
+      { "id": "r3", "kind": "concept", "recommendedOrder": 3 },
+      { "id": "r4", "kind": "concept", "recommendedOrder": 2 },
+      { "id": "r5", "kind": "concept", "recommendedOrder": 1 },
+      { "id": "s", "kind": "consolidation", "recommendedOrder": 6 }
+    ],
+    "edges": [
+      { "fromId": "r1", "toId": "s" },
+      { "fromId": "r2", "toId": "s" },
+      { "fromId": "r3", "toId": "s" },
+      { "fromId": "r4", "toId": "s" },
+      { "fromId": "r5", "toId": "s" }
+    ]
+  },
+  {
+    "name": "null-orders-and-ties",
+    "nodes": [
+      { "id": "a", "kind": "concept", "recommendedOrder": null },
+      { "id": "b", "kind": "concept", "recommendedOrder": 2 },
+      { "id": "c", "kind": "concept", "recommendedOrder": 2 },
+      { "id": "d", "kind": "concept", "recommendedOrder": null },
+      { "id": "e", "kind": "concept", "recommendedOrder": 1 }
+    ],
+    "edges": []
+  },
+  {
+    "name": "duplicate-edges",
+    "nodes": [
+      { "id": "a", "kind": "concept", "recommendedOrder": 1 },
+      { "id": "b", "kind": "concept", "recommendedOrder": 2 },
+      { "id": "c", "kind": "concept", "recommendedOrder": 3 }
+    ],
+    "edges": [
+      { "fromId": "a", "toId": "c" },
+      { "fromId": "a", "toId": "c" },
+      { "fromId": "b", "toId": "c" }
+    ]
+  },
+  {
+    "name": "dangling-edge",
+    "nodes": [
+      { "id": "a", "kind": "concept", "recommendedOrder": 1 },
+      { "id": "b", "kind": "concept", "recommendedOrder": 2 }
+    ],
+    "edges": [
+      { "fromId": "a", "toId": "b" },
+      { "fromId": "a", "toId": "ghost" },
+      { "fromId": "ghost", "toId": "b" }
+    ]
+  },
+  {
+    "name": "cycle",
+    "nodes": [
+      { "id": "a", "kind": "concept", "recommendedOrder": 1 },
+      { "id": "b", "kind": "concept", "recommendedOrder": 2 },
+      { "id": "c", "kind": "concept", "recommendedOrder": 3 },
+      { "id": "d", "kind": "concept", "recommendedOrder": 4 }
+    ],
+    "edges": [
+      { "fromId": "a", "toId": "b" },
+      { "fromId": "b", "toId": "c" },
+      { "fromId": "c", "toId": "b" },
+      { "fromId": "a", "toId": "d" }
+    ]
+  },
+  {
+    "name": "barycenter-crossing",
+    "nodes": [
+      { "id": "p1", "kind": "concept", "recommendedOrder": 1 },
+      { "id": "p2", "kind": "concept", "recommendedOrder": 2 },
+      { "id": "p3", "kind": "concept", "recommendedOrder": 3 },
+      { "id": "q1", "kind": "concept", "recommendedOrder": 4 },
+      { "id": "q2", "kind": "concept", "recommendedOrder": 5 },
+      { "id": "q3", "kind": "concept", "recommendedOrder": 6 },
+      { "id": "z", "kind": "consolidation", "recommendedOrder": 7 }
+    ],
+    "edges": [
+      { "fromId": "p1", "toId": "q3" },
+      { "fromId": "p2", "toId": "q2" },
+      { "fromId": "p3", "toId": "q1" },
+      { "fromId": "p1", "toId": "q1" },
+      { "fromId": "q1", "toId": "z" },
+      { "fromId": "q2", "toId": "z" },
+      { "fromId": "q3", "toId": "z" }
+    ]
+  },
+  {
+    "name": "mixed-heights-odd-row",
+    "nodes": [
+      { "id": "a", "kind": "consolidation", "recommendedOrder": 1 },
+      { "id": "b", "kind": "concept", "recommendedOrder": 2 },
+      { "id": "c", "kind": "consolidation", "recommendedOrder": 3 },
+      { "id": "d", "kind": "concept", "recommendedOrder": 4 },
+      { "id": "e", "kind": "concept", "recommendedOrder": 5 }
+    ],
+    "edges": [
+      { "fromId": "a", "toId": "d" },
+      { "fromId": "b", "toId": "d" },
+      { "fromId": "c", "toId": "e" }
+    ]
+  }
+]

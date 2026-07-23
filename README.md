@@ -23,8 +23,17 @@ filesystem, so any course can be resumed at any time. Full spec:
 
 npm install        # once, at the repo root
 npm run dev        # server (5050) and web (3030) together
+npm run dev:tailnet # same, but the API binds the Mac's Tailscale IP (for the iOS app)
 npm run typecheck  # typecheck all workspaces
 ```
+
+### iOS app
+
+`ios/` is a native SwiftUI iPhone app (iOS 17+, no dependencies) that talks to the same
+API over Tailscale. Build: `cd ios && xcodegen generate`, open `Socrat.xcodeproj`, Cmd+R
+to a device. Run the server with `npm run dev:tailnet` and point the app's Settings →
+Server at the printed `http://<tailscale-ip>:5050` URL (that IP is also the app's default).
+The wire contract is documented in `ios/API.md`; canonical types stay in `packages/shared`.
 
 ### Demo course without spending tokens
 
