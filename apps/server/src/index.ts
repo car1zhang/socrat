@@ -11,6 +11,11 @@ import { registerEventRoutes } from "./routes/events.js";
 import { registerNodeRoutes } from "./routes/nodes.js";
 
 const PORT = Number(process.env.PORT ?? 5050);
+// Default loopback-only. For the iOS app, bind the Mac's Tailscale IP:
+// `npm run dev:tailnet` (nothing is exposed on LAN or publicly).
+// `||` not `??`: HOST="" would make Node bind ALL interfaces on a no-auth
+// server — treat empty the same as unset.
+const HOST = process.env.HOST || "127.0.0.1";
 
 const app = Fastify({ logger: true });
 
@@ -49,4 +54,4 @@ registerNodeRoutes(app);
 registerEventRoutes(app);
 
 await recoverOrphanedJobs();
-await app.listen({ port: PORT, host: "127.0.0.1" });
+await app.listen({ port: PORT, host: HOST });

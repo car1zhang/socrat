@@ -1,0 +1,530 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		05010D9778A3B1CFF86EF900 /* CourseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F5B4186DD1421D824B4DD11 /* CourseView.swift */; };
+		06ACE933B82112666001C3B7 /* MarkdownText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DC2C33BF9DFBCAB03410E00 /* MarkdownText.swift */; };
+		285F76903826A25C62C2C8CA /* SocratApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3259E3ABF13DE26FD118DA34 /* SocratApp.swift */; };
+		2C67C75074FB129BB877E800 /* JudgeStreamParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E724F8559DDE33ECEBA1917 /* JudgeStreamParserTests.swift */; };
+		2D24DE7AC153AEFB0876A99B /* APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32A6C410467DDC1EF9E74747 /* APIClient.swift */; };
+		2D2738A34E51ADE32070440F /* judge-done-frame.json in Resources */ = {isa = PBXBuildFile; fileRef = F764DBA05DDAF92789D4F4F4 /* judge-done-frame.json */; };
+		476CDDDD8E0692E0BCF37373 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEB1C38BFE5C52AED2EB6EC5 /* HomeView.swift */; };
+		4AADD387176C25CB50837B7E /* node-detail-consolidation.json in Resources */ = {isa = PBXBuildFile; fileRef = 97CB6B02DDC53467DF64000F /* node-detail-consolidation.json */; };
+		4AAF4D38B292D8D5FBB98AB3 /* node-detail.json in Resources */ = {isa = PBXBuildFile; fileRef = C34926A0AB2A953AE7E0D28B /* node-detail.json */; };
+		5AB8B18EB6281D44887F7CA5 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59D46E9699F9B44AEEBED2FA /* Theme.swift */; };
+		5BA8C468BE4899D55AFBE5C5 /* DagLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 541B13315E33A3C2991DF80E /* DagLayout.swift */; };
+		6061E45649E972EDBB74EF71 /* course-detail.json in Resources */ = {isa = PBXBuildFile; fileRef = 040855562E0BABA9FA27213F /* course-detail.json */; };
+		6CD5E33AFE07F97C1CBD9358 /* dag-layout.json in Resources */ = {isa = PBXBuildFile; fileRef = 311753F1DB987E96797A4C4E /* dag-layout.json */; };
+		7CDDF38400212EAF2A9F8115 /* dag-layout-parity-expected.json in Resources */ = {isa = PBXBuildFile; fileRef = E932E3FD171C49A41735C7CC /* dag-layout-parity-expected.json */; };
+		9EC638CF8C6051209ADA0518 /* MarkdownParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 232193BB9A5E40F695771462 /* MarkdownParser.swift */; };
+		9EFB28C311E5D6B62F1F44AF /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7DB4B21BFCD5ECC2D642B8AA /* Assets.xcassets */; };
+		B523BBB378C629B689880592 /* courses.json in Resources */ = {isa = PBXBuildFile; fileRef = 4174D4B744975F7F9E89D4E7 /* courses.json */; };
+		BD8876DFF06907ED7FAD8149 /* dag-layout-parity-cases.json in Resources */ = {isa = PBXBuildFile; fileRef = 9BADE006609FC515232BE33A /* dag-layout-parity-cases.json */; };
+		BED2C4E142748D9C55817650 /* NodeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5125CF4D0F0EE98227C0D73 /* NodeView.swift */; };
+		BFA7B446D4AAE66C40252DC7 /* DagLayoutParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 588DC21128682ED0406F0A2A /* DagLayoutParityTests.swift */; };
+		C1A2B8F80EE7A80A8745BDD8 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8D6352C0A1D9EAB9B7FECE7 /* SettingsView.swift */; };
+		D1E34D9F3816806AF775833C /* DecodeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FDA7989205501F37837C470 /* DecodeTests.swift */; };
+		D99315CFFBF403B6B60C01C7 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = F2AD6C3761690953E99C8420 /* AppIcon.icon */; };
+		DFBF13A53FC5FE288F79F48D /* ConnectionModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CBF69803FC66CA0ABC7D221 /* ConnectionModel.swift */; };
+		F7ADE7670262C17D53A0478B /* DiagramView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110C9BD05B62E22E958EEFF6 /* DiagramView.swift */; };
+		FB4CE034A64F3BF9F37DF784 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80084F8B55D596BB77673AC4 /* Models.swift */; };
+		FD777F2753F37D840F54FD30 /* dag-layout-input.json in Resources */ = {isa = PBXBuildFile; fileRef = 36DC674D6356829BBC0D8C43 /* dag-layout-input.json */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A7E70EDEFC1948022F4F8875 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 23C8C1B877F0C254844FCD5C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 13228A677E30294D9E8F8ECB;
+			remoteInfo = Socrat;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		040855562E0BABA9FA27213F /* course-detail.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "course-detail.json"; sourceTree = "<group>"; };
+		0CBF69803FC66CA0ABC7D221 /* ConnectionModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectionModel.swift; sourceTree = "<group>"; };
+		110C9BD05B62E22E958EEFF6 /* DiagramView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiagramView.swift; sourceTree = "<group>"; };
+		232193BB9A5E40F695771462 /* MarkdownParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarkdownParser.swift; sourceTree = "<group>"; };
+		30507D1BFC73160CEC3F184B /* SocratTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = SocratTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		311753F1DB987E96797A4C4E /* dag-layout.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "dag-layout.json"; sourceTree = "<group>"; };
+		3259E3ABF13DE26FD118DA34 /* SocratApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SocratApp.swift; sourceTree = "<group>"; };
+		32A6C410467DDC1EF9E74747 /* APIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIClient.swift; sourceTree = "<group>"; };
+		36DC674D6356829BBC0D8C43 /* dag-layout-input.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "dag-layout-input.json"; sourceTree = "<group>"; };
+		4174D4B744975F7F9E89D4E7 /* courses.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = courses.json; sourceTree = "<group>"; };
+		4E724F8559DDE33ECEBA1917 /* JudgeStreamParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JudgeStreamParserTests.swift; sourceTree = "<group>"; };
+		541B13315E33A3C2991DF80E /* DagLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DagLayout.swift; sourceTree = "<group>"; };
+		588DC21128682ED0406F0A2A /* DagLayoutParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DagLayoutParityTests.swift; sourceTree = "<group>"; };
+		59D46E9699F9B44AEEBED2FA /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		5FDA7989205501F37837C470 /* DecodeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DecodeTests.swift; sourceTree = "<group>"; };
+		7DB4B21BFCD5ECC2D642B8AA /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		80084F8B55D596BB77673AC4 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		8DC2C33BF9DFBCAB03410E00 /* MarkdownText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarkdownText.swift; sourceTree = "<group>"; };
+		97CB6B02DDC53467DF64000F /* node-detail-consolidation.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "node-detail-consolidation.json"; sourceTree = "<group>"; };
+		9BADE006609FC515232BE33A /* dag-layout-parity-cases.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "dag-layout-parity-cases.json"; sourceTree = "<group>"; };
+		9F5B4186DD1421D824B4DD11 /* CourseView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CourseView.swift; sourceTree = "<group>"; };
+		A5125CF4D0F0EE98227C0D73 /* NodeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NodeView.swift; sourceTree = "<group>"; };
+		C34926A0AB2A953AE7E0D28B /* node-detail.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "node-detail.json"; sourceTree = "<group>"; };
+		D8D6352C0A1D9EAB9B7FECE7 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		E932E3FD171C49A41735C7CC /* dag-layout-parity-expected.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "dag-layout-parity-expected.json"; sourceTree = "<group>"; };
+		EEB1C38BFE5C52AED2EB6EC5 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		F2AD6C3761690953E99C8420 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = AppIcon.icon; sourceTree = "<group>"; };
+		F764DBA05DDAF92789D4F4F4 /* judge-done-frame.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "judge-done-frame.json"; sourceTree = "<group>"; };
+		F8C67F606645546670908C26 /* Socrat.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Socrat.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		2B91C4F46D9260D96264D919 = {
+			isa = PBXGroup;
+			children = (
+				9289EEAF26B8B75FBFCC447B /* Fixtures */,
+				517C28AA0B8E1355BEBE64A4 /* Socrat */,
+				A2000B7F05B522F8558B387F /* SocratTests */,
+				3A504413E4606713B6F1D4A7 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		3A504413E4606713B6F1D4A7 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F8C67F606645546670908C26 /* Socrat.app */,
+				30507D1BFC73160CEC3F184B /* SocratTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		517C28AA0B8E1355BEBE64A4 /* Socrat */ = {
+			isa = PBXGroup;
+			children = (
+				32A6C410467DDC1EF9E74747 /* APIClient.swift */,
+				F2AD6C3761690953E99C8420 /* AppIcon.icon */,
+				7DB4B21BFCD5ECC2D642B8AA /* Assets.xcassets */,
+				0CBF69803FC66CA0ABC7D221 /* ConnectionModel.swift */,
+				9F5B4186DD1421D824B4DD11 /* CourseView.swift */,
+				541B13315E33A3C2991DF80E /* DagLayout.swift */,
+				110C9BD05B62E22E958EEFF6 /* DiagramView.swift */,
+				EEB1C38BFE5C52AED2EB6EC5 /* HomeView.swift */,
+				232193BB9A5E40F695771462 /* MarkdownParser.swift */,
+				8DC2C33BF9DFBCAB03410E00 /* MarkdownText.swift */,
+				80084F8B55D596BB77673AC4 /* Models.swift */,
+				A5125CF4D0F0EE98227C0D73 /* NodeView.swift */,
+				D8D6352C0A1D9EAB9B7FECE7 /* SettingsView.swift */,
+				3259E3ABF13DE26FD118DA34 /* SocratApp.swift */,
+				59D46E9699F9B44AEEBED2FA /* Theme.swift */,
+			);
+			path = Socrat;
+			sourceTree = "<group>";
+		};
+		9289EEAF26B8B75FBFCC447B /* Fixtures */ = {
+			isa = PBXGroup;
+			children = (
+				040855562E0BABA9FA27213F /* course-detail.json */,
+				4174D4B744975F7F9E89D4E7 /* courses.json */,
+				36DC674D6356829BBC0D8C43 /* dag-layout-input.json */,
+				9BADE006609FC515232BE33A /* dag-layout-parity-cases.json */,
+				E932E3FD171C49A41735C7CC /* dag-layout-parity-expected.json */,
+				311753F1DB987E96797A4C4E /* dag-layout.json */,
+				F764DBA05DDAF92789D4F4F4 /* judge-done-frame.json */,
+				97CB6B02DDC53467DF64000F /* node-detail-consolidation.json */,
+				C34926A0AB2A953AE7E0D28B /* node-detail.json */,
+			);
+			name = Fixtures;
+			path = SocratTests/Fixtures;
+			sourceTree = "<group>";
+		};
+		A2000B7F05B522F8558B387F /* SocratTests */ = {
+			isa = PBXGroup;
+			children = (
+				588DC21128682ED0406F0A2A /* DagLayoutParityTests.swift */,
+				5FDA7989205501F37837C470 /* DecodeTests.swift */,
+				4E724F8559DDE33ECEBA1917 /* JudgeStreamParserTests.swift */,
+			);
+			path = SocratTests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		13228A677E30294D9E8F8ECB /* Socrat */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 62F116B0B31C3F02DD3716DD /* Build configuration list for PBXNativeTarget "Socrat" */;
+			buildPhases = (
+				F892494163020E7127667515 /* Sources */,
+				378FE73D51B6A0D1E7B32BFE /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Socrat;
+			packageProductDependencies = (
+			);
+			productName = Socrat;
+			productReference = F8C67F606645546670908C26 /* Socrat.app */;
+			productType = "com.apple.product-type.application";
+		};
+		9C00C79B9F73A3D5C7476A76 /* SocratTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 699DD58340A55C39F749A52E /* Build configuration list for PBXNativeTarget "SocratTests" */;
+			buildPhases = (
+				F89FD2D58A2D77F0CA5D6E70 /* Sources */,
+				564513E07320781A7EC76C06 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B13E5A01B25488F800F0CE42 /* PBXTargetDependency */,
+			);
+			name = SocratTests;
+			packageProductDependencies = (
+			);
+			productName = SocratTests;
+			productReference = 30507D1BFC73160CEC3F184B /* SocratTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		23C8C1B877F0C254844FCD5C /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					13228A677E30294D9E8F8ECB = {
+						DevelopmentTeam = DDUUFX5L3W;
+						ProvisioningStyle = Automatic;
+					};
+					9C00C79B9F73A3D5C7476A76 = {
+						TestTargetID = 13228A677E30294D9E8F8ECB;
+					};
+				};
+			};
+			buildConfigurationList = 115D73C1C6B65AA9FFC64711 /* Build configuration list for PBXProject "Socrat" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 2B91C4F46D9260D96264D919;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 3A504413E4606713B6F1D4A7 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				13228A677E30294D9E8F8ECB /* Socrat */,
+				9C00C79B9F73A3D5C7476A76 /* SocratTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		378FE73D51B6A0D1E7B32BFE /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D99315CFFBF403B6B60C01C7 /* AppIcon.icon in Resources */,
+				9EFB28C311E5D6B62F1F44AF /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		564513E07320781A7EC76C06 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6061E45649E972EDBB74EF71 /* course-detail.json in Resources */,
+				B523BBB378C629B689880592 /* courses.json in Resources */,
+				FD777F2753F37D840F54FD30 /* dag-layout-input.json in Resources */,
+				BD8876DFF06907ED7FAD8149 /* dag-layout-parity-cases.json in Resources */,
+				7CDDF38400212EAF2A9F8115 /* dag-layout-parity-expected.json in Resources */,
+				6CD5E33AFE07F97C1CBD9358 /* dag-layout.json in Resources */,
+				2D2738A34E51ADE32070440F /* judge-done-frame.json in Resources */,
+				4AADD387176C25CB50837B7E /* node-detail-consolidation.json in Resources */,
+				4AAF4D38B292D8D5FBB98AB3 /* node-detail.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		F892494163020E7127667515 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2D24DE7AC153AEFB0876A99B /* APIClient.swift in Sources */,
+				DFBF13A53FC5FE288F79F48D /* ConnectionModel.swift in Sources */,
+				05010D9778A3B1CFF86EF900 /* CourseView.swift in Sources */,
+				5BA8C468BE4899D55AFBE5C5 /* DagLayout.swift in Sources */,
+				F7ADE7670262C17D53A0478B /* DiagramView.swift in Sources */,
+				476CDDDD8E0692E0BCF37373 /* HomeView.swift in Sources */,
+				9EC638CF8C6051209ADA0518 /* MarkdownParser.swift in Sources */,
+				06ACE933B82112666001C3B7 /* MarkdownText.swift in Sources */,
+				FB4CE034A64F3BF9F37DF784 /* Models.swift in Sources */,
+				BED2C4E142748D9C55817650 /* NodeView.swift in Sources */,
+				C1A2B8F80EE7A80A8745BDD8 /* SettingsView.swift in Sources */,
+				285F76903826A25C62C2C8CA /* SocratApp.swift in Sources */,
+				5AB8B18EB6281D44887F7CA5 /* Theme.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F89FD2D58A2D77F0CA5D6E70 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BFA7B446D4AAE66C40252DC7 /* DagLayoutParityTests.swift in Sources */,
+				D1E34D9F3816806AF775833C /* DecodeTests.swift in Sources */,
+				2C67C75074FB129BB877E800 /* JudgeStreamParserTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		B13E5A01B25488F800F0CE42 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 13228A677E30294D9E8F8ECB /* Socrat */;
+			targetProxy = A7E70EDEFC1948022F4F8875 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0C18F89E51072891469BCA62 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		26EC7539B0F0358F8FA4E8E5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.carl.SocratTests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.10;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Socrat.app/Socrat";
+				TEST_TARGET_NAME = Socrat;
+			};
+			name = Debug;
+		};
+		7142A433721ACEAB7DBFBFE4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		A85787FEF87C17AA78B799CD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = DDUUFX5L3W;
+				INFOPLIST_FILE = "Generated-Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.carl.Socrat;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.10;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		C83C0368946953B6FB18BB5B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.carl.SocratTests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.10;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Socrat.app/Socrat";
+				TEST_TARGET_NAME = Socrat;
+			};
+			name = Release;
+		};
+		E1A4AC36A6EE347B1816CFF3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = DDUUFX5L3W;
+				INFOPLIST_FILE = "Generated-Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.carl.Socrat;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.10;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		115D73C1C6B65AA9FFC64711 /* Build configuration list for PBXProject "Socrat" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7142A433721ACEAB7DBFBFE4 /* Debug */,
+				0C18F89E51072891469BCA62 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		62F116B0B31C3F02DD3716DD /* Build configuration list for PBXNativeTarget "Socrat" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A85787FEF87C17AA78B799CD /* Debug */,
+				E1A4AC36A6EE347B1816CFF3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		699DD58340A55C39F749A52E /* Build configuration list for PBXNativeTarget "SocratTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				26EC7539B0F0358F8FA4E8E5 /* Debug */,
+				C83C0368946953B6FB18BB5B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 23C8C1B877F0C254844FCD5C /* Project object */;
+}

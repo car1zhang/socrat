@@ -1,0 +1,37 @@
+{
+  "ok": true,
+  "data": {
+    "node": {
+      "id": "seed-consol",
+      "kind": "consolidation",
+      "name": "The RTP Receiver, Assembled",
+      "problem": "",
+      "solution": "## The map of the territory\n\nYou derived a real-time receiver from one constraint: **the speaker never waits**. Sequence numbers restore order and expose gaps; timestamps place packets in media time (and made silence suppression possible); the playout deadline welds media time to the wall clock; the jitter buffer buys smoothness with latency; concealment papers over what still misses its deadline. Every piece is a different answer to variance the network refuses to hide.\n\n## Extensions\n\n- **RTCP** — the control channel that carries the wall-clock anchors, loss statistics, and jitter estimates receivers report back.\n- **Adaptive playout** — sliding the playout point mid-call during silences; the modern replacement for fixed buffers.\n- **FEC and RED** — spending bandwidth instead of latency to survive loss.\n- **WebRTC's NetEq** — a production-grade adaptive jitter buffer + concealment engine worth reading.\n\n## Further reading\n\n- RFC 3550, *RTP: A Transport Protocol for Real-Time Applications* — the primary source; §5 for the header fields you derived.\n- RFC 6716, *Definition of the Opus Audio Codec* — concealment and FEC designed into a codec.\n- Perkins, *RTP: Audio and Video for the Internet* — the standard book-length treatment.",
+      "status": "unvisited",
+      "recommendedOrder": 9,
+      "judgeConfig": null,
+      "diagrams": [
+        {
+          "id": "seed-consol-d1",
+          "kind": "problem",
+          "svg": "<svg viewBox=\"0 0 260 80\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><rect x=\"8\" y=\"28\" width=\"54\" height=\"26\" rx=\"3\"/><rect x=\"104\" y=\"28\" width=\"60\" height=\"26\" rx=\"3\"/><rect x=\"202\" y=\"28\" width=\"50\" height=\"26\" rx=\"3\"/><line x1=\"62\" y1=\"41\" x2=\"104\" y2=\"41\"/><line x1=\"164\" y1=\"41\" x2=\"202\" y2=\"41\"/><text x=\"35\" y=\"45\" text-anchor=\"middle\" font-size=\"9\" fill=\"currentColor\" stroke=\"none\">network</text><text x=\"134\" y=\"45\" text-anchor=\"middle\" font-size=\"9\" fill=\"currentColor\" stroke=\"none\">jitter buffer</text><text x=\"227\" y=\"45\" text-anchor=\"middle\" font-size=\"9\" fill=\"currentColor\" stroke=\"none\">speaker</text><text x=\"130\" y=\"14\" text-anchor=\"middle\" font-size=\"10\" fill=\"currentColor\" stroke=\"none\">reorder · wait · conceal · play on time</text></svg>",
+          "caption": "The assembled receive path."
+        }
+      ],
+      "insertedBy": null,
+      "decompositionState": null,
+      "createdAt": "2026-07-23T19:49:51.837Z",
+      "hasLockedSolutionDiagrams": false
+    },
+    "chat": {
+      "nodeId": "seed-consol",
+      "turns": [],
+      "activeId": null
+    },
+    "decompositionPending": false,
+    "cost": {
+      "judgeUsd": 0,
+      "architectUsd": 0
+    }
+  }
+}

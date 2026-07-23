@@ -1,0 +1,113 @@
+{
+  "nodes": [
+    {
+      "id": "seed-seq",
+      "kind": "concept",
+      "name": "Sequence Numbers",
+      "status": "solved",
+      "recommendedOrder": 1
+    },
+    {
+      "id": "seed-deadline",
+      "kind": "concept",
+      "name": "The Playout Deadline",
+      "status": "solved",
+      "recommendedOrder": 2
+    },
+    {
+      "id": "seed-reorder",
+      "kind": "concept",
+      "name": "Reordering at the Receiver",
+      "status": "solved",
+      "recommendedOrder": 3
+    },
+    {
+      "id": "seed-ts",
+      "kind": "concept",
+      "name": "RTP Timestamps",
+      "status": "revealed",
+      "recommendedOrder": 4
+    },
+    {
+      "id": "seed-late",
+      "kind": "concept",
+      "name": "Late Packets Are Lost Packets",
+      "status": "solved",
+      "recommendedOrder": 5
+    },
+    {
+      "id": "seed-clock",
+      "kind": "concept",
+      "name": "Sampling Clock vs Wall Clock",
+      "status": "unvisited",
+      "recommendedOrder": 6
+    },
+    {
+      "id": "seed-jitter",
+      "kind": "concept",
+      "name": "The Jitter Buffer",
+      "status": "in_progress",
+      "recommendedOrder": 7
+    },
+    {
+      "id": "seed-loss",
+      "kind": "concept",
+      "name": "Concealing What Never Arrived",
+      "status": "unvisited",
+      "recommendedOrder": 8
+    },
+    {
+      "id": "seed-consol",
+      "kind": "consolidation",
+      "name": "The RTP Receiver, Assembled",
+      "status": "unvisited",
+      "recommendedOrder": 9
+    }
+  ],
+  "edges": [
+    {
+      "fromId": "seed-seq",
+      "toId": "seed-reorder"
+    },
+    {
+      "fromId": "seed-seq",
+      "toId": "seed-ts"
+    },
+    {
+      "fromId": "seed-reorder",
+      "toId": "seed-jitter"
+    },
+    {
+      "fromId": "seed-ts",
+      "toId": "seed-jitter"
+    },
+    {
+      "fromId": "seed-reorder",
+      "toId": "seed-late"
+    },
+    {
+      "fromId": "seed-deadline",
+      "toId": "seed-late"
+    },
+    {
+      "fromId": "seed-late",
+      "toId": "seed-jitter"
+    },
+    {
+      "fromId": "seed-ts",
+      "toId": "seed-clock"
+    },
+    {
+      "fromId": "seed-jitter",
+      "toId": "seed-loss"
+    },
+    {
+      "fromId": "seed-clock",
+      "toId": "seed-consol"
+    },
+    {
+      "fromId": "seed-loss",
+      "toId": "seed-consol"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <mask id="brain">
+      <rect width="1024" height="1024" fill="black"/>
+      <!-- Left hemisphere: main ellipse + lobe bumps (front = top), plus
+           midline fillers so the silhouette stays convex beside the
+           fissure. The fissure rect re-carves the midline afterwards. -->
+      <g fill="white">
+        <ellipse cx="330" cy="512" rx="170" ry="310"/>
+        <circle cx="320" cy="230" r="110"/>
+        <circle cx="430" cy="280" r="95"/>
+        <circle cx="190" cy="380" r="95"/>
+        <circle cx="185" cy="630" r="95"/>
+        <circle cx="330" cy="800" r="105"/>
+        <circle cx="430" cy="745" r="95"/>
+      </g>
+      <g fill="white" transform="translate(1024,0) scale(-1,1)">
+        <ellipse cx="330" cy="512" rx="170" ry="310"/>
+        <circle cx="320" cy="230" r="110"/>
+        <circle cx="430" cy="280" r="95"/>
+        <circle cx="190" cy="380" r="95"/>
+        <circle cx="185" cy="630" r="95"/>
+        <circle cx="330" cy="800" r="105"/>
+        <circle cx="430" cy="745" r="95"/>
+      </g>
+      <!-- Longitudinal fissure. -->
+      <rect x="496" y="90" width="32" height="844" rx="16" fill="black"/>
+      <!-- Gyri: short round-capped grooves curling off the fissure,
+           kept well inside the silhouette so the outline stays whole. -->
+      <g fill="none" stroke="black" stroke-width="34" stroke-linecap="round">
+        <path d="M 450 220 C 380 240, 340 300, 375 370"/>
+        <path d="M 445 460 C 360 470, 320 540, 365 615"/>
+        <path d="M 450 715 C 385 715, 340 765, 372 820"/>
+        <path d="M 230 330 C 280 360, 285 420, 245 470"/>
+        <path d="M 235 560 C 285 590, 285 650, 250 700"/>
+      </g>
+      <g fill="none" stroke="black" stroke-width="34" stroke-linecap="round"
+         transform="translate(1024,0) scale(-1,1)">
+        <path d="M 450 220 C 380 240, 340 300, 375 370"/>
+        <path d="M 445 460 C 360 470, 320 540, 365 615"/>
+        <path d="M 450 715 C 385 715, 340 765, 372 820"/>
+        <path d="M 230 330 C 280 360, 285 420, 245 470"/>
+        <path d="M 235 560 C 285 590, 285 650, 250 700"/>
+      </g>
+    </mask>
+  </defs>
+  <rect width="1024" height="1024" fill="#D4AF37"/>
+  <rect width="1024" height="1024" fill="#FFFFFF" mask="url(#brain)"/>
+</svg>

@@ -1,0 +1,287 @@
+{
+  "ok": true,
+  "data": {
+    "course": {
+      "id": "seed0001",
+      "topic": "How RTP delivers real-time audio",
+      "status": "ready",
+      "rejectionReason": null,
+      "architectConfig": null,
+      "overview": "Starting from one immovable constraint — the speaker never waits — this course derives the whole receive path of real-time audio: sender-asserted ordering, media-time timestamps, playout deadlines, the jitter buffer's latency-for-smoothness trade, and concealment for what still misses. Eight concepts, one assembled picture at the end.",
+      "edges": [
+        {
+          "fromId": "seed-seq",
+          "toId": "seed-reorder"
+        },
+        {
+          "fromId": "seed-seq",
+          "toId": "seed-ts"
+        },
+        {
+          "fromId": "seed-reorder",
+          "toId": "seed-jitter"
+        },
+        {
+          "fromId": "seed-ts",
+          "toId": "seed-jitter"
+        },
+        {
+          "fromId": "seed-reorder",
+          "toId": "seed-late"
+        },
+        {
+          "fromId": "seed-deadline",
+          "toId": "seed-late"
+        },
+        {
+          "fromId": "seed-late",
+          "toId": "seed-jitter"
+        },
+        {
+          "fromId": "seed-ts",
+          "toId": "seed-clock"
+        },
+        {
+          "fromId": "seed-jitter",
+          "toId": "seed-loss"
+        },
+        {
+          "fromId": "seed-clock",
+          "toId": "seed-consol"
+        },
+        {
+          "fromId": "seed-loss",
+          "toId": "seed-consol"
+        }
+      ],
+      "reference": [
+        {
+          "id": "694ec38d",
+          "type": "url",
+          "name": "https://datatracker.ietf.org/doc/html/rfc3550",
+          "bytes": null,
+          "storedAs": null
+        }
+      ],
+      "createdAt": "2026-07-23T19:24:51.835Z",
+      "updatedAt": "2026-07-23T21:24:51.840Z"
+    },
+    "nodes": [
+      {
+        "id": "seed-seq",
+        "kind": "concept",
+        "name": "Sequence Numbers",
+        "problem": "UDP hands the receiver a stream of audio packets — some arrive out of order, and some never arrive at all. The receiver must reconstruct the original order *and* notice what's missing. What is the minimal thing the sender must stamp on every packet to make both possible, and why can't arrival order alone do the job?",
+        "solution": "Arrival order carries no information: the network is free to reorder. The sender must add its own ordering — a per-packet counter, incremented by one for every packet sent. Sorting by that counter restores the original order, and any gap in the numbers is a positive signal that a packet is missing (not merely late-and-coming). RTP does exactly this with a 16-bit sequence number; it wraps, so receivers compare with modular arithmetic. Note what the sequence number deliberately does *not* say: when to play anything — that's the timestamp's job.",
+        "status": "solved",
+        "recommendedOrder": 1,
+        "judgeConfig": null,
+        "diagrams": [
+          {
+            "id": "seed-seq-d1",
+            "kind": "problem",
+            "svg": "<svg viewBox=\"0 0 240 70\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><rect x=\"10\" y=\"25\" width=\"34\" height=\"24\" rx=\"3\"/><rect x=\"66\" y=\"25\" width=\"34\" height=\"24\" rx=\"3\"/><rect x=\"122\" y=\"25\" width=\"34\" height=\"24\" rx=\"3\"/><rect x=\"178\" y=\"25\" width=\"34\" height=\"24\" rx=\"3\"/><text x=\"27\" y=\"42\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">3</text><text x=\"83\" y=\"42\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">1</text><text x=\"139\" y=\"42\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">4</text><text x=\"195\" y=\"42\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">2</text><text x=\"120\" y=\"14\" text-anchor=\"middle\" font-size=\"10\" fill=\"currentColor\" stroke=\"none\">arrival order at the receiver</text></svg>",
+            "caption": "Four packets, as the network delivered them."
+          },
+          {
+            "id": "seed-seq-d2",
+            "kind": "solution",
+            "svg": "<svg viewBox=\"0 0 240 70\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><rect x=\"10\" y=\"25\" width=\"34\" height=\"24\" rx=\"3\"/><rect x=\"66\" y=\"25\" width=\"34\" height=\"24\" rx=\"3\"/><rect x=\"122\" y=\"25\" width=\"34\" height=\"24\" rx=\"3\" stroke-dasharray=\"4 3\"/><rect x=\"178\" y=\"25\" width=\"34\" height=\"24\" rx=\"3\"/><text x=\"27\" y=\"42\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">1</text><text x=\"83\" y=\"42\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">2</text><text x=\"139\" y=\"42\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">3?</text><text x=\"195\" y=\"42\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">4</text><text x=\"120\" y=\"14\" text-anchor=\"middle\" font-size=\"10\" fill=\"currentColor\" stroke=\"none\">sorted by sequence number — the gap is visible</text></svg>",
+            "caption": "Sorted by sequence number, the gap at 3 becomes visible."
+          }
+        ],
+        "insertedBy": null,
+        "decompositionState": null,
+        "createdAt": "2026-07-23T19:26:51.836Z",
+        "hasLockedSolutionDiagrams": false
+      },
+      {
+        "id": "seed-deadline",
+        "kind": "concept",
+        "name": "The Playout Deadline",
+        "problem": "A speaker consumes samples at a fixed cadence — 8,000 per second, no pauses, no bursts. Given that the receiver decided to start playout at some instant t₀, derive the exact deadline faced by the packet carrying timestamp T. What happens to the deadline if playout has started and the network suddenly slows down?",
+        "solution": "Once t₀ is chosen, the whole schedule is determined: the samples at media timestamp T must be in hand by wall-clock time t₀ + (T − T₀)/rate. Every packet's deadline is fixed the moment playout begins — nothing downstream can move it, because the speaker will not wait. If the network slows, packets start missing deadlines that were set before the slowdown; the only remedies are concealment (this course's loss node) or re-choosing t₀ (a playout-point adjustment, audible as a glitch or a stretch). The deadline is where wall-clock time and media time are welded together.",
+        "status": "solved",
+        "recommendedOrder": 2,
+        "judgeConfig": null,
+        "diagrams": [],
+        "insertedBy": "seed-late",
+        "decompositionState": null,
+        "createdAt": "2026-07-23T19:44:51.836Z",
+        "hasLockedSolutionDiagrams": false
+      },
+      {
+        "id": "seed-reorder",
+        "kind": "concept",
+        "name": "Reordering at the Receiver",
+        "problem": "You have sequence numbers. Packet 5 arrives, then packet 7. Do you play 7? You can't know whether 6 is lost or merely slow. What discipline must the receiver adopt, and what does that discipline inevitably cost?",
+        "solution": "The receiver must *wait*: hold 7 aside and give 6 a grace period to show up. Reordering is therefore not free — every out-of-order packet you fix costs you delay equal to how long you were willing to wait. This is the first appearance of the central trade of real-time transport: reliability bought with latency. The receiver needs a holding area ordered by sequence number, and a rule for when to give up on a hole and move on.",
+        "status": "solved",
+        "recommendedOrder": 3,
+        "judgeConfig": null,
+        "diagrams": [],
+        "insertedBy": null,
+        "decompositionState": null,
+        "createdAt": "2026-07-23T19:28:51.836Z",
+        "hasLockedSolutionDiagrams": false
+      },
+      {
+        "id": "seed-ts",
+        "kind": "concept",
+        "name": "RTP Timestamps",
+        "problem": "Sequence numbers order packets, so why does RTP carry a second, separate counter — the timestamp? Consider a phone call where nobody talks for ten seconds and the sender, sensibly, sends nothing. When speech resumes, what does the receiver need to know that sequence numbers cannot tell it?",
+        "solution": "Sequence numbers are dense — they count packets, not time. During silence suppression no packets are sent, so the sequence number advances by one across a ten-second gap. The receiver needs to know *where in media time* each packet belongs, or it would butt the resumed speech directly against the old audio and eat the pause. The RTP timestamp counts sampling instants (e.g. ticks of an 8 kHz clock), so a ten-second silence advances it by 80,000 even though the sequence number advances by 1. Ordering and scheduling are different questions; RTP answers them with different fields.",
+        "status": "revealed",
+        "recommendedOrder": 4,
+        "judgeConfig": null,
+        "diagrams": [],
+        "insertedBy": null,
+        "decompositionState": null,
+        "createdAt": "2026-07-23T19:30:51.836Z",
+        "hasLockedSolutionDiagrams": false
+      },
+      {
+        "id": "seed-late",
+        "kind": "concept",
+        "name": "Late Packets Are Lost Packets",
+        "problem": "A packet arrives perfectly intact — checksum fine, contents complete — but arrives *late*. In a file transfer it would still be useful. In a live call it is garbage. Make precise the sense in which a late packet and a lost packet are the same thing to a real-time receiver.",
+        "solution": "Real-time audio gives every packet a deadline: the playout instant of the samples it carries. The speaker cannot pause — when a packet's instant arrives, either its samples are present or something else (silence, concealment) is played in their place. A packet arriving after its instant has already been rendered has nothing left to contribute; the receiver drops it on arrival. So 'lost' in the real-time sense means 'not here by the deadline' — the network losing it and the network delivering it late are indistinguishable in effect. This single idea is why real-time transport does not retransmit by default: a retransmission that would arrive past the deadline is wasted work.",
+        "status": "solved",
+        "recommendedOrder": 5,
+        "judgeConfig": null,
+        "diagrams": [],
+        "insertedBy": null,
+        "decompositionState": "reposed",
+        "createdAt": "2026-07-23T19:32:51.836Z",
+        "hasLockedSolutionDiagrams": false
+      },
+      {
+        "id": "seed-clock",
+        "kind": "concept",
+        "name": "Sampling Clock vs Wall Clock",
+        "problem": "The RTP timestamp on a packet reads 160,000. How many seconds is that? Trick question — but why is it a trick question, and what extra piece of information turns media time into wall time?",
+        "solution": null,
+        "status": "unvisited",
+        "recommendedOrder": 6,
+        "judgeConfig": null,
+        "diagrams": [],
+        "insertedBy": null,
+        "decompositionState": null,
+        "createdAt": "2026-07-23T19:36:51.836Z",
+        "hasLockedSolutionDiagrams": false
+      },
+      {
+        "id": "seed-jitter",
+        "kind": "concept",
+        "name": "The Jitter Buffer",
+        "problem": "Network delay is not constant: one packet takes 20 ms, the next 60 ms, the next 25 ms. The speaker, meanwhile, demands samples on a perfectly regular cadence. Derive the mechanism that reconciles an irregular arrival process with a regular consumption process — and name the price it pays.",
+        "solution": null,
+        "status": "in_progress",
+        "recommendedOrder": 7,
+        "judgeConfig": null,
+        "diagrams": [
+          {
+            "id": "seed-jitter-d1",
+            "kind": "problem",
+            "svg": "<svg viewBox=\"0 0 240 80\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><line x1=\"10\" y1=\"25\" x2=\"230\" y2=\"25\"/><line x1=\"10\" y1=\"60\" x2=\"230\" y2=\"60\"/><g stroke-width=\"2\"><line x1=\"30\" y1=\"18\" x2=\"30\" y2=\"32\"/><line x1=\"52\" y1=\"18\" x2=\"52\" y2=\"32\"/><line x1=\"94\" y1=\"18\" x2=\"94\" y2=\"32\"/><line x1=\"102\" y1=\"18\" x2=\"102\" y2=\"32\"/><line x1=\"170\" y1=\"18\" x2=\"170\" y2=\"32\"/><line x1=\"30\" y1=\"53\" x2=\"30\" y2=\"67\"/><line x1=\"70\" y1=\"53\" x2=\"70\" y2=\"67\"/><line x1=\"110\" y1=\"53\" x2=\"110\" y2=\"67\"/><line x1=\"150\" y1=\"53\" x2=\"150\" y2=\"67\"/><line x1=\"190\" y1=\"53\" x2=\"190\" y2=\"67\"/></g><text x=\"120\" y=\"12\" text-anchor=\"middle\" font-size=\"10\" fill=\"currentColor\" stroke=\"none\">packets arrive irregularly</text><text x=\"120\" y=\"78\" text-anchor=\"middle\" font-size=\"10\" fill=\"currentColor\" stroke=\"none\">the speaker needs samples on a fixed cadence</text></svg>",
+            "caption": "Irregular arrivals above; the cadence the speaker demands below."
+          },
+          {
+            "id": "seed-jitter-d3",
+            "kind": "problem",
+            "svg": "<svg viewBox=\"0 0 240 80\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><line x1=\"10\" y1=\"60\" x2=\"230\" y2=\"60\"/><text x=\"120\" y=\"14\" text-anchor=\"middle\" font-size=\"10\" fill=\"currentColor\" stroke=\"none\">packets arrive irregularly</text><text x=\"120\" y=\"76\" text-anchor=\"middle\" font-size=\"10\" fill=\"currentColor\" stroke=\"none\">the speaker needs samples on a fixed cadence</text><circle cx=\"10\" cy=\"60\" r=\"5\" fill=\"currentColor\" stroke=\"none\"><animate attributeName=\"cx\" values=\"10;230\" dur=\"4s\" begin=\"0s\" repeatCount=\"indefinite\"/></circle><circle cx=\"10\" cy=\"60\" r=\"5\" fill=\"currentColor\" stroke=\"none\"><animate attributeName=\"cx\" values=\"10;230\" dur=\"4s\" begin=\"0.4s\" repeatCount=\"indefinite\"/></circle><circle cx=\"10\" cy=\"60\" r=\"5\" fill=\"currentColor\" stroke=\"none\"><animate attributeName=\"cx\" values=\"10;230\" dur=\"4s\" begin=\"1.6s\" repeatCount=\"indefinite\"/></circle><circle cx=\"10\" cy=\"60\" r=\"5\" fill=\"currentColor\" stroke=\"none\"><animate attributeName=\"cx\" values=\"10;230\" dur=\"4s\" begin=\"2s\" repeatCount=\"indefinite\"/></circle><circle cx=\"10\" cy=\"60\" r=\"5\" fill=\"currentColor\" stroke=\"none\"><animate attributeName=\"cx\" values=\"10;230\" dur=\"4s\" begin=\"3.5s\" repeatCount=\"indefinite\"/></circle></svg>",
+            "caption": "Animated: five packets, launched evenly, arriving on their own schedule.",
+            "brief": "SMIL animation. Five packets travel left-to-right along the network line at a shared 4s duration but staggered begin offsets (0, 0.4, 1.6, 2, 3.5s), so on-screen spacing between them visibly bunches and stretches — that unevenness is the jitter the node is about. Loop indefinitely."
+          }
+        ],
+        "insertedBy": null,
+        "decompositionState": null,
+        "createdAt": "2026-07-23T19:34:51.836Z",
+        "hasLockedSolutionDiagrams": true
+      },
+      {
+        "id": "seed-loss",
+        "kind": "concept",
+        "name": "Concealing What Never Arrived",
+        "problem": "Despite the jitter buffer, a deadline arrives and the packet for it is simply not there. The speaker will not wait. Enumerate the receiver's options in the half-millisecond it has, and reason about why 'play silence' — the obvious answer — is audibly the worst common one.",
+        "solution": null,
+        "status": "unvisited",
+        "recommendedOrder": 8,
+        "judgeConfig": null,
+        "diagrams": [],
+        "insertedBy": null,
+        "decompositionState": null,
+        "createdAt": "2026-07-23T19:38:51.837Z",
+        "hasLockedSolutionDiagrams": false
+      },
+      {
+        "id": "seed-consol",
+        "kind": "consolidation",
+        "name": "The RTP Receiver, Assembled",
+        "problem": "",
+        "solution": "## The map of the territory\n\nYou derived a real-time receiver from one constraint: **the speaker never waits**. Sequence numbers restore order and expose gaps; timestamps place packets in media time (and made silence suppression possible); the playout deadline welds media time to the wall clock; the jitter buffer buys smoothness with latency; concealment papers over what still misses its deadline. Every piece is a different answer to variance the network refuses to hide.\n\n## Extensions\n\n- **RTCP** — the control channel that carries the wall-clock anchors, loss statistics, and jitter estimates receivers report back.\n- **Adaptive playout** — sliding the playout point mid-call during silences; the modern replacement for fixed buffers.\n- **FEC and RED** — spending bandwidth instead of latency to survive loss.\n- **WebRTC's NetEq** — a production-grade adaptive jitter buffer + concealment engine worth reading.\n\n## Further reading\n\n- RFC 3550, *RTP: A Transport Protocol for Real-Time Applications* — the primary source; §5 for the header fields you derived.\n- RFC 6716, *Definition of the Opus Audio Codec* — concealment and FEC designed into a codec.\n- Perkins, *RTP: Audio and Video for the Internet* — the standard book-length treatment.",
+        "status": "unvisited",
+        "recommendedOrder": 9,
+        "judgeConfig": null,
+        "diagrams": [
+          {
+            "id": "seed-consol-d1",
+            "kind": "problem",
+            "svg": "<svg viewBox=\"0 0 260 80\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><rect x=\"8\" y=\"28\" width=\"54\" height=\"26\" rx=\"3\"/><rect x=\"104\" y=\"28\" width=\"60\" height=\"26\" rx=\"3\"/><rect x=\"202\" y=\"28\" width=\"50\" height=\"26\" rx=\"3\"/><line x1=\"62\" y1=\"41\" x2=\"104\" y2=\"41\"/><line x1=\"164\" y1=\"41\" x2=\"202\" y2=\"41\"/><text x=\"35\" y=\"45\" text-anchor=\"middle\" font-size=\"9\" fill=\"currentColor\" stroke=\"none\">network</text><text x=\"134\" y=\"45\" text-anchor=\"middle\" font-size=\"9\" fill=\"currentColor\" stroke=\"none\">jitter buffer</text><text x=\"227\" y=\"45\" text-anchor=\"middle\" font-size=\"9\" fill=\"currentColor\" stroke=\"none\">speaker</text><text x=\"130\" y=\"14\" text-anchor=\"middle\" font-size=\"10\" fill=\"currentColor\" stroke=\"none\">reorder · wait · conceal · play on time</text></svg>",
+            "caption": "The assembled receive path."
+          }
+        ],
+        "insertedBy": null,
+        "decompositionState": null,
+        "createdAt": "2026-07-23T19:49:51.837Z",
+        "hasLockedSolutionDiagrams": false
+      }
+    ],
+    "costUsd": 3.07976,
+    "costBreakdown": {
+      "generationUsd": 2.2725,
+      "decompositionUsd": 0.7325,
+      "judgeUsd": 0.07476,
+      "totalUsd": 3.07976,
+      "perNode": {
+        "seed-seq": {
+          "judgeUsd": 0.01017,
+          "architectUsd": 0
+        },
+        "seed-deadline": {
+          "judgeUsd": 0.01017,
+          "architectUsd": 0
+        },
+        "seed-reorder": {
+          "judgeUsd": 0.01017,
+          "architectUsd": 0
+        },
+        "seed-ts": {
+          "judgeUsd": 0,
+          "architectUsd": 0
+        },
+        "seed-late": {
+          "judgeUsd": 0.0213,
+          "architectUsd": 0.7325
+        },
+        "seed-clock": {
+          "judgeUsd": 0,
+          "architectUsd": 0
+        },
+        "seed-jitter": {
+          "judgeUsd": 0.022949999999999998,
+          "architectUsd": 0
+        },
+        "seed-loss": {
+          "judgeUsd": 0,
+          "architectUsd": 0
+        },
+        "seed-consol": {
+          "judgeUsd": 0,
+          "architectUsd": 0
+        }
+      }
+    },
+    "activeJob": null
+  }
+}

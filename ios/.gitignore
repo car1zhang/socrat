@@ -1,0 +1,8 @@
+# Xcode build products and per-user state. The generated .xcodeproj IS
+# committed (xcodegen output is deterministic and `xcodebuild` needs it), so
+# only the volatile bits below are ignored.
+build/
+DerivedData/
+*.xcuserdatad/
+xcuserdata/
+.DS_Store
